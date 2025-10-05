@@ -1,0 +1,8 @@
+
+ NX   Failed to process project graph.
+
+The "nx/js/dependencies-and-lockfile" plugin threw an error while creating dependencies: (0 , node_module_1.isBuiltin) is not a function
+
+
+npm WARN config global `--global`, `--local` are deprecated. Use `--location=global` instead.
+Creating project graph nodes with 5 plugins

@@ -1,0 +1,32 @@
+.request-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.request-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.method-field {
+  width: 130px;
+  flex-shrink: 0;
+}
+
+.url-field {
+  flex-grow: 1;
+  min-width: 250px;
+}
+
+button {
+  height: 56px;
+  flex-shrink: 0;
+}
+
+::ng-deep .cdk-overlay-container {
+  z-index: 2000 !important;
+}
