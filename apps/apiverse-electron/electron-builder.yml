@@ -1,0 +1,19 @@
+appId: com.example.apiverse
+productName: apiverse
+directories:
+  output: dist-electron
+files:
+  - dist/apps/apiverse/**
+  - dist/apps/apiverse-electron/**
+  - package.json
+  - node_modules/**
+asar: false
+mac:
+  target:
+    - dmg
+win:
+  target:
+    - nsis
+linux:
+  target:
+    - AppImage
