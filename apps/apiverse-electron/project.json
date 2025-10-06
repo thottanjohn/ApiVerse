@@ -1,0 +1,62 @@
+{
+  "name": "apiverse-electron",
+  "root": "apps/apiverse-electron",
+  "sourceRoot": "apps/apiverse-electron/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "main": "apps/apiverse-electron/src/main.ts",
+        "tsConfig": "apps/apiverse-electron/tsconfig.app.json",
+        "outputPath": "dist/apps/apiverse-electron"
+      },
+      "configurations": {
+        "production": {
+          "optimization": true
+        }
+      }
+    },
+    "watch": {
+      "executor": "@nx/devkit:run-commands",
+      "options": {
+        "parallel": true,
+        "commands": [
+          {
+            "command": "npx nx build apiverse-electron --watch"
+          },
+          {
+            "command": "npx wait-on http://localhost:4200 && cross-env ELECTRON_DEV=true node dist/apps/apiverse-electron/main.js"
+          }
+        ]
+      }
+    },
+    "serve": {
+      "executor": "@nx/devkit:run-commands",
+      "options": {
+        "parallel": true,
+        "commands": [
+          {
+            "command": "npx nx serve apiverse"
+          },
+          {
+            "command": "npx nx run apiverse-electron:watch"
+          }
+        ]
+      }
+    },
+    "electron-start": {
+      "executor": "@nx/devkit:run-commands",
+      "options": {
+        "command": "cross-env ELECTRON_DEV=true node dist/apps/apiverse-electron/main.js"
+      }
+    },
+    "package": {
+      "executor": "@nx/devkit:run-commands",
+      "options": {
+        "command": "npx nx build apiverse --prod --base-href ./ && npx nx build apiverse-electron && electron-builder -c apps/apiverse-electron/electron-builder.yml"
+      }
+    }
+  },
+  "tags": []
+}

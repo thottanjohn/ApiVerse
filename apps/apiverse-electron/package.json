@@ -1,0 +1,6 @@
+{
+  "name": "apiverse-electron",
+  "version": "0.0.0",
+  "main": "dist/apps/apiverse-electron/main.js",
+  "private": true
+}
