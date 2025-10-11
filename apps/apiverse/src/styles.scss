@@ -1,1 +1,249 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+
+    --api-background: #282a36;
+    --api-background-90: #282a36e6;
+    --api-background-80: #282a36cc;
+    --api-background-70: #282a36b3;
+    --api-background-60: #282a3699;
+    --api-background-50: #282a3680;
+    --api-background-40: #282a3666;
+    --api-background-30: #282a364d;
+    --api-background-20: #282a3633;
+    --api-background-10: #282a361a;
+
+    /* Current Line/Selection - Highlights, hover states, selected items, active elements */
+    --api-current-line: #44475a;
+    --api-current-line-90: #44475ae6;
+    --api-current-line-80: #44475acc;
+    --api-current-line-70: #44475ab3;
+    --api-current-line-60: #44475a99;
+    --api-current-line-50: #44475a80;
+    --api-current-line-40: #44475a66;
+    --api-current-line-30: #44475a4d;
+    --api-current-line-20: #44475a33;
+    --api-current-line-10: #44475a1a;
+
+    /* Foreground - Primary text, main content, body text */
+    --api-foreground: #f8f8f2;
+    --api-foreground-90: #f8f8f2e6;
+    --api-foreground-80: #f8f8f2cc;
+    --api-foreground-70: #f8f8f2b3;
+    --api-foreground-60: #f8f8f299;
+    --api-foreground-50: #f8f8f280;
+    --api-foreground-40: #f8f8f266;
+    --api-foreground-30: #f8f8f24d;
+    --api-foreground-20: #f8f8f233;
+    --api-foreground-10: #f8f8f21a;
+
+    /* Comment - Secondary text, disabled states, placeholders, less important info */
+    --api-comment: #6272a4;
+    --api-comment-90: #6272a4e6;
+    --api-comment-80: #6272a4cc;
+    --api-comment-70: #6272a4b3;
+    --api-comment-60: #6272a499;
+    --api-comment-50: #6272a480;
+    --api-comment-40: #6272a466;
+    --api-comment-30: #6272a44d;
+    --api-comment-20: #6272a433;
+    --api-comment-10: #6272a41a;
+
+    /* Cyan - Classes, regex, objects, function calls, links */
+    --api-cyan: #8be9fd;
+    --api-cyan-90: #8be9fde6;
+    --api-cyan-80: #8be9fdcc;
+    --api-cyan-70: #8be9fdb3;
+    --api-cyan-60: #8be9fd99;
+    --api-cyan-50: #8be9fd80;
+    --api-cyan-40: #8be9fd66;
+    --api-cyan-30: #8be9fd4d;
+    --api-cyan-20: #8be9fd33;
+    --api-cyan-10: #8be9fd1a;
+
+    /* Green - Strings, success states, positive actions, confirmation, added content */
+    --api-green: #50fa7b;
+    --api-green-90: #50fa7be6;
+    --api-green-80: #50fa7bcc;
+    --api-green-70: #50fa7bb3;
+    --api-green-60: #50fa7b99;
+    --api-green-50: #50fa7b80;
+    --api-green-40: #50fa7b66;
+    --api-green-30: #50fa7b4d;
+    --api-green-20: #50fa7b33;
+    --api-green-10: #50fa7b1a;
+
+    /* Orange - Numbers, booleans, constants, attributes, warning states */
+    --api-orange: #ffb86c;
+    --api-orange-90: #ffb86ce6;
+    --api-orange-80: #ffb86ccc;
+    --api-orange-70: #ffb86cb3;
+    --api-orange-60: #ffb86c99;
+    --api-orange-50: #ffb86c80;
+    --api-orange-40: #ffb86c66;
+    --api-orange-30: #ffb86c4d;
+    --api-orange-20: #ffb86c33;
+    --api-orange-10: #ffb86c1a;
+
+    /* Pink - Keywords, operators, special characters, call-to-action buttons */
+    --api-pink: #ff79c6;
+    --api-pink-90: #ff79c6e6;
+    --api-pink-80: #ff79c6cc;
+    --api-pink-70: #ff79c6b3;
+    --api-pink-60: #ff79c6e9;
+    --api-pink-50: #ff79c680;
+    --api-pink-40: #ff79c666;
+    --api-pink-30: #ff79c64d;
+    --api-pink-20: #ff79c633;
+    --api-pink-10: #ff79c61a;
+
+    /* Purple - Functions, methods, tags, headings, primary accent */
+    --api-purple: #bd93f9;
+    --api-purple-90: #bd93f9e6;
+    --api-purple-80: #bd93f9cc;
+    --api-purple-70: #bd93f9b3;
+    --api-purple-60: #bd93f999;
+    --api-purple-50: #bd93f980;
+    --api-purple-40: #bd93f966;
+    --api-purple-30: #bd93f94d;
+    --api-purple-20: #bd93f933;
+    --api-purple-10: #bd93f91a;
+
+    /* Red - Errors, deletion, destructive actions, validation errors */
+    --api-red: #ff5555;
+    --api-red-90: #ff5555e6;
+    --api-red-80: #ff5555cc;
+    --api-red-70: #ff5555b3;
+    --api-red-60: #ff555599;
+    --api-red-50: #ff555580;
+    --api-red-40: #ff555566;
+    --api-red-30: #ff55554d;
+    --api-red-20: #ff555533;
+    --api-red-10: #ff55551a;
+
+    /* Yellow - Warnings, highlights, search results, attention items */
+    --api-yellow: #f1fa8c;
+    --api-yellow-90: #f1fa8ce6;
+    --api-yellow-80: #f1fa8ccc;
+    --api-yellow-70: #f1fa8cb3;
+    --api-yellow-60: #f1fa8c99;
+    --api-yellow-50: #f1fa8c80;
+    --api-yellow-40: #f1fa8c66;
+    --api-yellow-30: #f1fa8c4d;
+    --api-yellow-20: #f1fa8c33;
+    --api-yellow-10: #f1fa8c1a;
+
+    /* === ANSI COLORS (For terminal emulation, logs, CLI output) === */
+
+    --api-ansi-black: #21222c;
+    --api-ansi-red: #ff5555;
+    --api-ansi-green: #50fa7b;
+    --api-ansi-yellow: #f1fa8c;
+    --api-ansi-blue: #bd93f9;
+    --api-ansi-magenta: #ff79c6;
+    --api-ansi-cyan: #8be9fd;
+    --api-ansi-white: #f8f8f2;
+
+    /* ANSI Bright variants */
+    --api-ansi-bright-black: #6272a4;
+    --api-ansi-bright-red: #ff6e6e;
+    --api-ansi-bright-green: #69ff94;
+    --api-ansi-bright-yellow: #ffffa5;
+    --api-ansi-bright-blue: #d6acff;
+    --api-ansi-bright-magenta: #ff92df;
+    --api-ansi-bright-cyan: #a4ffff;
+    --api-ansi-bright-white: #ffffff;
+
+    /* === SEMANTIC COLOR ALIASES === */
+
+    /* Primary brand colors */
+    --api-primary: var(--api-purple);
+    --api-primary-hover: var(--api-purple-80);
+    --api-primary-active: var(--api-purple-70);
+
+    /* Success states */
+    --api-success: var(--api-green);
+    --api-success-bg: var(--api-green-10);
+    --api-success-border: var(--api-green-30);
+
+    /* Warning states */
+    --api-warning: var(--api-orange);
+    --api-warning-bg: var(--api-orange-10);
+    --api-warning-border: var(--api-orange-30);
+
+    /* Error/Danger states */
+    --api-danger: var(--api-red);
+    --api-danger-bg: var(--api-red-10);
+    --api-danger-border: var(--api-red-30);
+
+    /* Info states */
+    --api-info: var(--api-cyan);
+    --api-info-bg: var(--api-cyan-10);
+    --api-info-border: var(--api-cyan-30);
+
+    /* === UI COMPONENT TOKENS === */
+
+    /* Borders */
+    --api-border: var(--api-current-line);
+    --api-border-light: var(--api-current-line-50);
+    --api-border-focus: var(--api-purple);
+
+    /* Shadows */
+    --api-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+    --api-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    --api-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+    --api-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+
+    /* Text colors by hierarchy */
+    --api-text-primary: var(--api-foreground);
+    --api-text-secondary: var(--api-comment);
+    --api-text-muted: var(--api-comment-70);
+    --api-text-disabled: var(--api-comment-50);
+
+    /* Interactive elements */
+    --api-link: var(--api-cyan);
+    --api-link-hover: var(--api-cyan-80);
+    --api-link-visited: var(--api-purple);
+
+    /* Buttons */
+    --api-button-primary-bg: var(--api-purple);
+    --api-button-primary-hover: var(--api-purple-80);
+    --api-button-primary-text: var(--api-background);
+
+    --api-button-secondary-bg: var(--api-current-line);
+    --api-button-secondary-hover: var(--api-current-line-80);
+    --api-button-secondary-text: var(--api-foreground);
+
+    /* Inputs */
+    --api-input-bg: var(--api-current-line);
+    --api-input-border: var(--api-comment);
+    --api-input-focus-border: var(--api-purple);
+    --api-input-placeholder: var(--api-comment);
+
+    /* Cards & Surfaces */
+    --api-surface: var(--api-current-line);
+    --api-surface-hover: var(--api-current-line-80);
+    --api-surface-elevated: #363849;
+
+    /* Code & Syntax */
+    --api-code-bg: var(--api-background);
+    --api-code-inline-bg: var(--api-current-line);
+    --api-code-keyword: var(--api-pink);
+    --api-code-string: var(--api-green);
+    --api-code-function: var(--api-purple);
+    --api-code-number: var(--api-orange);
+    --api-code-comment: var(--api-comment);
+
+    /* Selection */
+    --api-selection: var(--api-current-line);
+    --api-selection-highlight: var(--api-yellow-30);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background: var(--api-background);
+    color: var(--api-foreground);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
