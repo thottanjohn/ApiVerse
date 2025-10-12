@@ -1,0 +1,60 @@
+.resizable-container {
+  display: flex;
+  height: calc(100vh - 75px);
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+}
+
+.sidebar-container {
+  position: relative;
+  min-width: 200px;
+  max-width: 600px;
+  width: 250px;
+  height: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: width 0.05s ease;
+}
+
+.main-container {
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  min-width: 300px;
+}
+
+.resizer {
+  width: 1px;
+  margin: 0 -4px;
+  background: transparent;
+  cursor: col-resize;
+  position: relative;
+  z-index: 10;
+  height: 100%;
+}
+
+.resizer::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 100%;
+  background: var(--api-border);
+  transition: background-color 0.2s;
+}
+
+.resizer:hover::after,
+.resizer:active::after {
+  background: var(--api-primary);
+}
+
+/* Prevent text selection while resizing */
+body.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
