@@ -1,0 +1,12 @@
+.app-footer{
+    height: 20px;
+    width: 100%;
+    background-color: var(--api-surface);
+    border-top: 1px solid var(--api-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
