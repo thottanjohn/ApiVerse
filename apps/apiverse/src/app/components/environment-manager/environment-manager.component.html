@@ -1,0 +1,70 @@
+<div class="environment-manager-container">
+    <h2>Environment Manager ⚙️</h2>
+
+    <div class="environment-list">
+        <h3>Saved Environments</h3>
+        <ul>
+            <li *ngFor="let env of (environments$ | async)">
+                <span>{{ env.name }}</span>
+                <div>
+                    <button (click)="editEnvironment(env)">Edit</button>
+                    <button (click)="deleteEnvironment(env.id)">Delete</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <hr>
+
+    <div class="environment-editor">
+        <h3>{{ editingEnv ? 'Edit Environment: ' + editingEnv.name : 'Create New Environment' }}</h3>
+
+        <form [formGroup]="environmentForm" (ngSubmit)="onSubmit()">
+            
+            <label for="envName">Environment Name:</label>
+            <input id="envName" type="text" formControlName="name" placeholder="e.g., Development, Staging">
+            <div *ngIf="environmentForm.get('name')?.invalid && environmentForm.get('name')?.touched">
+                Name is required.
+            </div>
+
+            <div formArrayName="variables" class="variable-list">
+                <h4>Variables</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Enabled</th>
+                            <th>Key</th>
+                            <th>Value</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let variable of variableControls; let i = index" [formGroupName]="i">
+                            <td>
+                                <input type="checkbox" formControlName="enabled">
+                            </td>
+                            <td>
+                                <input type="text" formControlName="key" placeholder="Variable Key">
+                            </td>
+                            <td>
+                                <input type="text" formControlName="value" placeholder="Variable Value">
+                            </td>
+                            <td>
+                                <button type="button" (click)="removeVariable(i)">Remove</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="button" (click)="addVariable()">+ Add Variable</button>
+            
+            <div class="form-actions">
+                <button type="submit" [disabled]="environmentForm.invalid">
+                    {{ editingEnv ? 'Update Environment' : 'Save Environment' }}
+                </button>
+                <button *ngIf="editingEnv" type="button" (click)="cancelEdit()">Cancel Edit</button>
+            </div>
+        </form>
+    </div>
+</div>

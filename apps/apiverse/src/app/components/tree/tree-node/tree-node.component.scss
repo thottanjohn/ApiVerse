@@ -1,0 +1,154 @@
+.tree-node {
+  margin-bottom: 4px;
+}
+
+.node-content {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #f1f5f9;
+  }
+
+  &.selected {
+    background-color: #e0f2fe;
+  }
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #e2e8f0;
+  }
+}
+
+.pad-btn {
+  width: 24px;
+  height: 24px;
+}
+
+.node-icon {
+  margin-right: 12px;
+  color: #64748b;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.folder-icon {
+  color: #f59e0b;
+}
+
+.favorite-icon {
+  color: #eab308;
+}
+
+.node-name {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.req-method {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 10px;
+  text-transform: uppercase;
+}
+
+.method-get {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.method-post {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.method-put {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.method-delete {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.method-patch {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  opacity: 0;
+}
+
+.node-content:hover .menu-btn {
+  opacity: 1;
+}
+
+.menu-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.favorite-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  opacity: 0;
+  margin-right: 4px;
+}
+
+.node-content:hover .favorite-btn {
+  opacity: 1;
+}
+
+.favorite-btn:hover {
+  background-color: #fef3c7;
+  color: #eab308;
+}
+
+.favorite-btn.favorited {
+  color: #eab308;
+  opacity: 1;
+}

@@ -1,0 +1,44 @@
+<div class="tree-node">
+  <div 
+    class="node-content" 
+    [class.selected]="false"
+    (click)="onSelect()"
+    (contextmenu)="onContextMenu($event)"
+  >
+    @if (isFolder || isCollection) {
+      <button class="toggle-btn" (click)="onToggle($event)" *ngIf="hasChildren">
+        <span class="material-icons">
+          {{ isExpanded ? 'expand_more' : 'chevron_right' }}
+        </span>
+      </button>
+      
+      <div class="pad-btn" *ngIf="!hasChildren"></div>
+    } @else {
+      <div class="pad-btn"></div>
+    }
+    
+    <div class="node-icon" [class.folder-icon]="!isRequest" [class.favorite-icon]="!isRequest && isFavourite">
+      <span class="material-icons">
+        {{ folderIcon }}
+      </span>
+    </div>
+    
+    @if (isRequest) {
+      <span class="req-method" [ngClass]="methodClass">{{ requestMethod }}</span>
+    }
+    
+    <span class="node-name">{{ nodeName }}</span>
+    
+    @if (!isRequest) {
+      <button class="favorite-btn" (click)="onFavorite($event)" [class.favorited]="isFavourite">
+        <span class="material-icons">
+          {{ isFavourite ? 'star' : 'star_border' }}
+        </span>
+      </button>
+    }
+    
+    <button class="menu-btn" (click)="onContextMenu($event)">
+      <span class="material-icons">more_vert</span>
+    </button>
+  </div>
+</div>

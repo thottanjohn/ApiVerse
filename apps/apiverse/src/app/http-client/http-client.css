@@ -1,0 +1,5 @@
+.main-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}

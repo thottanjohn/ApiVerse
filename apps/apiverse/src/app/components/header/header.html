@@ -8,7 +8,12 @@
             (keyup.enter)="onSearch()">
     </div>
 
+
     <div class="right-section">
+        <button class="environment-btn" (click)="openEnvironmentModal()">
+            <lucide-icon [img]="Globe" class="my-icon"></lucide-icon>
+            Environments
+        </button>
         <lucide-icon [img]="Settings" class="my-icon"></lucide-icon>
     </div>
 </header>

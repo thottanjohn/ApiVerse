@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>{{ data.node ? 'Edit Collection' : 'Add Collection' }}</h2>
+<mat-dialog-content>
+  <div class="form-group">
+    <label class="form-label" for="collection-name">Collection Name</label>
+    <input 
+      type="text" 
+      class="form-input" 
+      id="collection-name" 
+      [(ngModel)]="collection.name"
+      placeholder="Enter collection name"
+    >
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton="elevated" (click)="onCancel()">Cancel</button>
+  <button matButton="filled" color="primary" (click)="onSave()">Save</button>
+</mat-dialog-actions>

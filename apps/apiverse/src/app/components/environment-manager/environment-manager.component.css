@@ -1,0 +1,252 @@
+/* =====================================
+   1. MODAL OVERLAY AND DIALOG STYLES
+   ===================================== */
+
+.modal-overlay {
+    /* 1. Full viewport coverage */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    
+    /* 2. Background and Centering */
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black backdrop */
+    z-index: 1000; /* Ensure it's on top of everything */
+    
+    /* 3. Center the dialog */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-dialog {
+    /* Define the modal's box */
+    background-color: #2e3135; /* Dark background, slightly lighter than Postman's main area */
+    color: #f0f0f0; /* Light text */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    
+    /* Size */
+    width: 90%;
+    max-width: 800px; /* Postman-like size for environment management */
+    max-height: 90vh; /* Make it scrollable if content overflows */
+    overflow: hidden; /* Contains the scrollbar inside */
+    
+    /* Basic padding and flex layout for internal content */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Optional: Close button style (if you add one to the modal-dialog) */
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #aaa;
+    border: none;
+    background: none;
+}
+
+
+/* =====================================
+   2. ENVIRONMENT MANAGER CONTENT STYLES
+   ===================================== */
+
+/* Container for the component inside the modal */
+.environment-manager-container {
+    padding: 20px;
+    flex-grow: 1; /* Allows content to fill the dialog */
+    overflow-y: auto; /* Scroll only the content if needed */
+}
+
+.environment-manager-container h2 {
+    color: #00bcd4; /* Accent color for title */
+    border-bottom: 2px solid #3c4043;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* --- Environment List Section --- */
+.environment-list {
+    margin-bottom: 30px;
+}
+
+.environment-list h3 {
+    color: #ccc;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.environment-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.environment-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 4px;
+    background-color: #3c4043;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.environment-list li:hover {
+    background-color: #4c5054;
+}
+
+.environment-list li span {
+    font-weight: bold;
+}
+
+.environment-list button {
+    margin-left: 8px;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.environment-list button:first-of-type {
+    background-color: #00bcd4; /* Edit button accent */
+    color: #1e1e1e;
+}
+
+.environment-list button:last-of-type {
+    background-color: #e74c3c; /* Delete button danger */
+    color: white;
+}
+
+
+/* --- Environment Editor Section (Forms) --- */
+.environment-editor h3 {
+    color: #ccc;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+}
+
+.environment-editor form {
+    display: flex;
+    flex-direction: column;
+}
+
+.environment-editor label {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #aaa;
+}
+
+.environment-editor input[type="text"] {
+    padding: 8px 10px;
+    border: 1px solid #555;
+    background-color: #3c4043;
+    color: #f0f0f0;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    transition: border-color 0.2s;
+}
+
+.environment-editor input[type="text"]:focus {
+    border-color: #00bcd4;
+    outline: none;
+}
+
+/* --- Variables Table --- */
+.variable-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #3c4043;
+    border-radius: 4px;
+    overflow: hidden; /* To apply border-radius to inner elements */
+}
+
+.variable-list th, .variable-list td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #555;
+    font-size: 0.9em;
+}
+
+.variable-list th {
+    background-color: #2e3135;
+    color: #aaa;
+    font-weight: normal;
+}
+
+.variable-list tr:last-child td {
+    border-bottom: none;
+}
+
+.variable-list td input[type="text"] {
+    width: 95%; /* Adjust width for table cells */
+    padding: 6px;
+    margin: 0;
+    border: 1px solid #555;
+}
+
+.variable-list td input[type="checkbox"] {
+    cursor: pointer;
+}
+
+.variable-list td button {
+    background-color: #e74c3c;
+    color: white;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* Add Variable Button */
+.environment-editor > button[type="button"] {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background-color: #4a4d50;
+    color: #f0f0f0;
+    border: 1px solid #555;
+    border-radius: 4px;
+    cursor: pointer;
+    align-self: flex-start; /* Keeps the button tight to content */
+}
+
+/* --- Form Actions --- */
+.form-actions {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #3c4043;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end; /* Align buttons to the right */
+}
+
+.form-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.form-actions button[type="submit"] {
+    background-color: #00bcd4;
+    color: #1e1e1e;
+}
+
+.form-actions button[type="submit"]:disabled {
+    background-color: #007c8c;
+    cursor: not-allowed;
+}
+
+.form-actions button[type="button"] { /* Cancel Edit */
+    background-color: #555;
+    color: #f0f0f0;
+}

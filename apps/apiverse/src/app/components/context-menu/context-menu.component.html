@@ -1,0 +1,38 @@
+<div 
+  class="context-menu" 
+  [class.active]="isVisible"
+  [style.left.px]="position.x"
+  [style.top.px]="position.y"
+  (click)="$event.stopPropagation()"
+>
+  <button class="context-item" (click)="onEdit($event)">
+    <span class="material-icons context-icon">edit</span>
+    {{ editText }}
+  </button>
+  
+  <button class="context-item" (click)="onDuplicate($event)">
+    <span class="material-icons context-icon">content_copy</span>
+    {{ duplicateText }}
+  </button>
+
+  <!-- Add Folder option for collections and folders -->
+  @if (canAddFolder) {
+    <button class="context-item" (click)="onAddFolder($event)">
+      <span class="material-icons context-icon">create_new_folder</span>
+      Add Folder
+    </button>
+  }
+
+  <!-- Add Request option for collections and folders -->
+  @if (canAddRequest) {
+    <button class="context-item" (click)="onAddRequest($event)">
+      <span class="material-icons context-icon">note_add</span>
+      Add Request
+    </button>
+  }
+
+  <button class="context-item delete" (click)="onDelete($event)">
+    <span class="material-icons context-icon">delete</span>
+    {{ deleteText }}
+  </button>
+</div>

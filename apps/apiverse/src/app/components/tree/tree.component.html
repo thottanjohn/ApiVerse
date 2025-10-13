@@ -1,0 +1,96 @@
+<div class="collections-container">
+  <app-collection-header (addCollection)="onAddCollection()"></app-collection-header>
+
+  <div class="tree">
+    @if (collections.length === 0) {
+      <div class="empty-state">
+        <div class="material-icons empty-icon">folder_open</div>
+        <p>No collections yet. Create your first collection to get started.</p>
+      </div>
+    } @else {
+      @for (collection of collections; track collection.id) {
+        <app-tree-node
+          [node]="collection"
+          [level]="0"
+          [isExpanded]="isNodeExpanded(collection.id)"
+          (toggle)="onNodeToggle(collection.id)"
+          (favorite)="onNodeFavorite(collection.id)"
+          (contextMenu)="onNodeContextMenu(collection.id, $event)"
+          (select)="onNodeSelect(collection.id)"
+        ></app-tree-node>
+
+        @if (isNodeExpanded(collection.id)) {
+          <div class="children">
+            @for (folder of collection.folders; track folder.id) {
+              <app-tree-node
+                [node]="folder"
+                [level]="1"
+                [isExpanded]="isNodeExpanded(folder.id)"
+                (toggle)="onNodeToggle(folder.id)"
+                (favorite)="onNodeFavorite(folder.id)"
+                (contextMenu)="onNodeContextMenu(folder.id, $event)"
+                (select)="onNodeSelect(folder.id)"
+              ></app-tree-node>
+
+              @if (isNodeExpanded(folder.id)) {
+                <div class="children">
+                  @for (subFolder of folder.folders; track subFolder.id) {
+                    <app-tree-node
+                      [node]="subFolder"
+                      [level]="2"
+                      [isExpanded]="isNodeExpanded(subFolder.id)"
+                      (toggle)="onNodeToggle(subFolder.id)"
+                      (favorite)="onNodeFavorite(subFolder.id)"
+                      (contextMenu)="onNodeContextMenu(subFolder.id, $event)"
+                      (select)="onNodeSelect(subFolder.id)"
+                    ></app-tree-node>
+                    
+                    @if (isNodeExpanded(subFolder.id)) {
+                      <div class="children">
+                        @for (nestedRequest of subFolder.requests; track nestedRequest.id) {
+                          <app-tree-node
+                            [node]="nestedRequest"
+                            [level]="3"
+                            (contextMenu)="onNodeContextMenu(nestedRequest.id, $event)"
+                            (select)="onNodeSelect(nestedRequest.id)"
+                          ></app-tree-node>
+                        }
+                      </div>
+                    }
+                  }
+                  @for (request of folder.requests; track request.id) {
+                    <app-tree-node
+                      [node]="request"
+                      [level]="2"
+                      (contextMenu)="onNodeContextMenu(request.id, $event)"
+                      (select)="onNodeSelect(request.id)"
+                    ></app-tree-node>
+                  }
+                </div>
+              }
+            }
+            @for (request of collection.requests; track request.id) {
+              <app-tree-node
+                [node]="request"
+                [level]="1"
+                (contextMenu)="onNodeContextMenu(request.id, $event)"
+                (select)="onNodeSelect(request.id)"
+              ></app-tree-node>
+            }
+          </div>
+        }
+      }
+    }
+  </div>
+
+  <app-context-menu
+    [isVisible]="!!contextMenuTarget"
+    [position]="contextMenuPosition"
+    [nodeType]="contextMenuTarget ? getNodeType(contextMenuTarget) : 'collection'"
+    (edit)="onContextMenuEdit()"
+    (duplicate)="onContextMenuDuplicate()"
+    (delete)="onContextMenuDelete()"
+    (addFolder)="onContextMenuAddFolder()"
+    (addRequest)="onContextMenuAddRequest()"
+  ></app-context-menu>
+</div>

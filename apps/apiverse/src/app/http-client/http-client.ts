@@ -6,11 +6,13 @@ import { ApiService } from '../services/api';
 import { HistoryPanelComponent } from '../components/history-panel/history-panel';
 import { RequestFormComponent } from '../components/request-form/request-form';
 import { ResponseViewerComponent } from '../components/response-viewer/response-viewer';
+import { TreeComponent } from '../components/tree/tree.component';
 
 
 @Component({
   selector: 'api-verse-http-client',
   imports: [
+  TreeComponent,
   RequestFormComponent,
   ResponseViewerComponent,
   HistoryPanelComponent
