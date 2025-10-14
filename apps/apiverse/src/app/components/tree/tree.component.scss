@@ -9,18 +9,18 @@
 
 .children {
   margin-left: 24px;
-  border-left: 1px dashed #e2e8f0;
+  border-left: 1px dashed var(--api-border);
   padding-left: 12px;
 }
 
 .empty-state {
   text-align: center;
   padding: 40px 20px;
-  color: #64748b;
+  color: var(--api-text-primary);
 
   .empty-icon {
     font-size: 48px;
-    color: #cbd5e1;
+    color: var(--api-text-secondary);
     margin-bottom: 16px;
   }
 }

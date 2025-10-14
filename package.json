@@ -5,7 +5,7 @@
   "scripts": {
     "start": "npx nx serve --project=apiverse",
     "start:apiverse": "nx serve apiverse",
-    "start:electron": "nx run apiverse-electron:serve",
+    "start:electron": "nx run apiverse-electron:serve --verbose",
     "build:apiverse": "nx build apiverse --base-href ./",
     "build:electron": "nx build apiverse-electron",
     "package:electron": "nx run apiverse-electron:package",

@@ -11,7 +11,7 @@
     height: 100vh;
     
     /* 2. Background and Centering */
-    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black backdrop */
+    background-color: var(--api-background); /* Semi-transparent black backdrop */
     z-index: 1000; /* Ensure it's on top of everything */
     
     /* 3. Center the dialog */
@@ -22,10 +22,10 @@
 
 .modal-dialog {
     /* Define the modal's box */
-    background-color: #2e3135; /* Dark background, slightly lighter than Postman's main area */
-    color: #f0f0f0; /* Light text */
+    background-color: var(--api-background); /* Dark background, slightly lighter than Postman's main area */
+    color: var(--api-foreground); /* Light text */
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--api-shadow-lg);
     
     /* Size */
     width: 90%;
@@ -45,7 +45,7 @@
     right: 15px;
     font-size: 24px;
     cursor: pointer;
-    color: #aaa;
+    color: var(--api-foreground);
     border: none;
     background: none;
 }

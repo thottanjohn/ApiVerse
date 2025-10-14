@@ -11,11 +11,11 @@
   cursor: pointer;
 
   &:hover {
-    background-color: #f1f5f9;
+    background-color: var(--api-primary-hover);
   }
 
   &.selected {
-    background-color: #e0f2fe;
+    background-color: var(--api-primary-active);
   }
 }
 
@@ -23,7 +23,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #64748b;
+  color: var(--api-button-primary-text);
   width: 24px;
   height: 24px;
   display: flex;
@@ -33,7 +33,7 @@
   transition: all 0.2s ease;
 
   &:hover {
-    background-color: #e2e8f0;
+    background-color: var(--api-button-primary-hover);
   }
 }
 
@@ -44,7 +44,7 @@
 
 .node-icon {
   margin-right: 12px;
-  color: #64748b;
+  color: var(--api-button-primary-hover);
   width: 20px;
   height: 20px;
   display: flex;
@@ -101,10 +101,10 @@
 }
 
 .menu-btn {
-  background: none;
+  background: var(--api-button-secondary-bg);
   border: none;
   cursor: pointer;
-  color: #64748b;
+  color: var(--api-button-secondary-text);
   width: 32px;
   height: 32px;
   display: flex;
@@ -120,7 +120,7 @@
 }
 
 .menu-btn:hover {
-  background-color: #e2e8f0;
+  background-color: var(--api-button-secondary-hover);
 }
 
 .favorite-btn {

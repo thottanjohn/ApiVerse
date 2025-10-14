@@ -1,8 +1,8 @@
 .context-menu {
   position: fixed;
-  background-color: white;
+  background-color: var(--api-background);
   border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--api-shadow-md);
   padding: 8px 0;
   z-index: 1000;
   min-width: 180px;
@@ -24,14 +24,14 @@
     width: 100%;
     text-align: left;
     font-size: 14px;
-    color: #334155;
+    color: var(--api-foreground);
 
     &:hover {
-      background-color: #f1f5f9;
+      background-color: var(--api-current-line-80);
     }
 
     &.delete {
-      color: #ef4444;
+      color: var(--api-danger);
     }
   }
 
